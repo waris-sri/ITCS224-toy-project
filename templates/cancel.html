@@ -1,0 +1,13 @@
+{% extends 'base.html' %}
+
+{% block title %}Cancel Booking{% endblock %}
+
+{% block content %}
+<h2>Cancel Booking</h2>
+<form action="{{ url_for('cancel') }}" method="post">
+    <label for="ref">Reference Number:</label>
+    <input type="text" id="ref" name="ref" required>
+    <button type="submit">Cancel Booking</button>
+</form>
+<a href="{{ url_for('home') }}">Back to Home</a>
+{% endblock %}

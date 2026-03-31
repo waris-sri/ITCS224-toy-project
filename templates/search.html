@@ -1,0 +1,20 @@
+{% extends 'base.html' %}
+
+{% block title %}Available Rooms{% endblock %}
+
+{% block content %}
+<h2>Available Rooms from {{ check_in }} to {{ check_out }}</h2>
+{% if rooms %}
+    <ul>
+        {% for room in rooms %}
+        <li>
+            <strong>{{ room.type }}</strong> - ${{ room.price }}/night - {{ room.nights }} nights - Total: ${{ room.total }}
+            <a href="{{ url_for('book', room_type=room.type, check_in=check_in, check_out=check_out) }}">Book Now</a>
+        </li>
+        {% endfor %}
+    </ul>
+{% else %}
+    <p>No rooms available for the selected dates.</p>
+{% endif %}
+<a href="{{ url_for('home') }}">Back to Search</a>
+{% endblock %}

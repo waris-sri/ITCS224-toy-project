@@ -1,0 +1,17 @@
+{% extends 'base.html' %}
+
+{% block title %}Book {{ room_type }}{% endblock %}
+
+{% block content %}
+<h2>Book {{ room_type }} from {{ check_in }} to {{ check_out }}</h2>
+<form action="{{ url_for('book', room_type=room_type) }}" method="post">
+    <input type="hidden" name="check_in" value="{{ check_in }}">
+    <input type="hidden" name="check_out" value="{{ check_out }}">
+    <label for="name">Guest Name:</label>
+    <input type="text" id="name" name="name" required>
+    <label for="email">Email:</label>
+    <input type="email" id="email" name="email" required>
+    <button type="submit">Confirm Booking</button>
+</form>
+<a href="{{ url_for('home') }}">Back</a>
+{% endblock %}

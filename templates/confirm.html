@@ -1,0 +1,16 @@
+{% extends 'base.html' %}
+
+{% block title %}Booking Confirmed{% endblock %}
+
+{% block content %}
+<h2>Booking Confirmed</h2>
+<p>Reference Number: <strong>{{ booking.ref }}</strong></p>
+<p>Guest: {{ booking.name }}</p>
+<p>Email: {{ booking.email }}</p>
+<p>Room: {{ booking.room_type }}</p>
+<p>Check-in: {{ booking.check_in }}</p>
+<p>Check-out: {{ booking.check_out }}</p>
+<p>Nights: {{ booking.nights }}</p>
+<p>Total: ${{ booking.total }}</p>
+<a href="{{ url_for('home') }}">Back to Home</a>
+{% endblock %}

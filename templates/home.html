@@ -1,0 +1,15 @@
+{% extends 'base.html' %}
+
+{% block title %}Home{% endblock %}
+
+{% block content %}
+<h2>Search for Rooms</h2>
+<form action="{{ url_for('search') }}" method="post">
+    <label for="check_in">Check-in Date:</label>
+    <input type="date" id="check_in" name="check_in" required>
+    <label for="check_out">Check-out Date:</label>
+    <input type="date" id="check_out" name="check_out" required>
+    <button type="submit">Search</button>
+</form>
+<p><a href="{{ url_for('cancel') }}">Cancel a Booking</a></p>
+{% endblock %}
